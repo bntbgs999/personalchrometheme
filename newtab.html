@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Midnight Graphite — BAGAS New Tab">
+    <title>BAGAS — New Tab</title>
+    <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo-container">
+                <img src="images/Logo.png" alt="Logo" class="sidebar-logo">
+            </div>
+            <div class="sidebar-header">
+                <div class="sidebar-tabs">
+                    <button id="tabHistory" class="tab-btn active">History</button>
+                    <button id="tabBookmarks" class="tab-btn">Bookmarks</button>
+                </div>
+            </div>
+
+            <div id="historyPanel" class="sidebar-panel">
+                <div id="historyList" class="history-list">
+                    <!-- History injected here -->
+                </div>
+            </div>
+
+            <div id="bookmarksPanel" class="sidebar-panel hidden">
+                <div id="bookmarkList" class="bookmark-list">
+                    <!-- Bookmarks injected here -->
+                </div>
+                <div class="sidebar-footer">
+                    <button id="addBookmarkBtn" class="icon-btn" title="Add Bookmark">+</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+
+            <div class="hero-section">
+                <h1 class="hero-title">did you know that bagas made this masterpiece.</h1>
+            </div>
+
+            <!-- Spotlight Search -->
+            <div class="search-wrapper">
+                <div class="search-bar glass-panel">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search Google or type '/' for AI..." autofocus tabindex="1" autocomplete="off">
+                </div>
+                <div id="suggestions" class="suggestions-dropdown glass-panel hidden">
+                    <!-- Suggestions injected here -->
+                </div>
+            </div>
+
+            <!-- Top Right: widget buttons + clock + lofi -->
+            <div class="widget-column">
+
+                <!-- Widget buttons (long-press + drag to reorder) -->
+                <div class="widget-area-top" id="widgetRow">
+
+                    <!-- Pomodoro Widget -->
+                    <div class="pomodoro-wrapper widget-wrapper" data-widget="pomodoro">
+                        <button id="pomodoroToggleBtn" class="text-btn">Pomodoro</button>
+                        <div id="pomodoroContainer" class="todo-modal pomo-modal glass-panel hidden">
+                            <div class="todo-header">
+                                <span>Pomodoro</span>
+                                <span style="font-size:10px; opacity:0.5">AUTO-SAVED</span>
+                            </div>
+                            <div class="todo-input-area">
+                                <input type="text" id="pomoInput" placeholder="Task or hobby..." autocomplete="off">
+                                <input type="number" id="pomoMinutes" class="pomo-min" placeholder="min" min="1" max="600" title="Duration in minutes (optional)">
+                                <button id="addPomoBtn" class="icon-btn-small" title="Add">+</button>
+                            </div>
+                            <div class="todo-scroll-area">
+                                <div id="pomoList" class="todo-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Widget -->
+                    <div class="project-wrapper widget-wrapper" data-widget="projects">
+                        <button id="projectToggleBtn" class="text-btn">Projects</button>
+                        <div id="projectContainer" class="project-modal glass-panel hidden">
+                            <div class="project-header">
+                                <span>My Projects</span>
+                                <button id="addProjectBtnMain" class="icon-btn-small" title="Add Project">+</button>
+                            </div>
+                            <div id="projectList" class="project-grid">
+                                <!-- Projects injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- To-Do Widget -->
+                    <div class="todo-wrapper widget-wrapper" data-widget="todo">
+                        <button id="todoToggleBtn" class="text-btn">To-Do</button>
+                        <div id="todoContainer" class="todo-modal glass-panel hidden">
+                            <div class="todo-header">
+                                <span>To-Do List</span>
+                                <span style="font-size:10px; opacity:0.5">AUTO-SAVED</span>
+                            </div>
+                            <div class="todo-input-area">
+                                <input type="text" id="todoInput" placeholder="Add a new task..." autocomplete="off">
+                                <button id="addTodoBtn" class="icon-btn-small" title="Add Task">+</button>
+                            </div>
+                            <div class="todo-scroll-area">
+                                <div id="todoList" class="todo-list">
+                                    <!-- Active todos injected here -->
+                                </div>
+                                <div id="onProgressSection" class="on-progress-section hidden">
+                                    <div class="on-progress-header" id="onProgressToggleBtn">
+                                        <span class="on-progress-header-label">⏳ On Progress</span>
+                                        <span id="onProgressCount" class="on-progress-count">0</span>
+                                        <span id="onProgressChevron" class="on-progress-chevron">▾</span>
+                                    </div>
+                                    <div id="onProgressList" class="todo-list on-progress-list">
+                                        <!-- On progress todos injected here -->
+                                    </div>
+                                </div>
+                                <div id="completedSection" class="completed-section hidden">
+                                    <div class="completed-header" id="completedToggleBtn">
+                                        <span class="completed-header-label">✓ Completed</span>
+                                        <span id="completedCount" class="completed-count">0</span>
+                                        <span id="completedChevron" class="completed-chevron">▾</span>
+                                    </div>
+                                    <div id="completedList" class="todo-list completed-list">
+                                        <!-- Completed todos injected here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes Widget -->
+                    <div class="notes-wrapper widget-wrapper" data-widget="notes">
+                        <button id="notesToggleBtn" class="text-btn">Notes</button>
+                        <div id="notesContainer" class="notes-modal glass-panel hidden">
+                            <div class="notes-header">
+                                <span>Scratchpad</span>
+                                <span style="font-size:10px; opacity:0.5">AUTO-SAVED</span>
+                            </div>
+                            <textarea id="notesArea" placeholder="Type something..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clock (turns into the Pomodoro timer while a task is running) -->
+                <div id="clockCard" class="clock-card glass-panel">
+                    <div class="clock-top">
+                        <span id="clockLabel" class="clock-label">WIB · GMT+7</span>
+                        <select id="gmtSelect" class="gmt-select" title="Timezone (GMT offset)"></select>
+                    </div>
+                    <div id="clockTime" class="clock-time">--:--:--</div>
+                    <div id="clockSub" class="clock-sub">&nbsp;</div>
+                    <div id="timerBar" class="timer-bar hidden"><div id="timerBarFill" class="timer-bar-fill"></div></div>
+                    <div id="timerControls" class="timer-controls hidden">
+                        <button id="timerPause" class="chip-btn" type="button">Pause</button>
+                        <button id="timerDone" class="chip-btn" type="button">Done</button>
+                        <button id="timerStop" class="chip-btn danger" type="button">Stop</button>
+                    </div>
+                </div>
+
+                <!-- Lofi player -->
+                <div id="lofiCard" class="lofi-card glass-panel">
+                    <div class="lofi-row">
+                        <div class="lofi-info">
+                            <div class="lofi-label"><span class="lofi-eq" aria-hidden="true"><i></i><i></i><i></i></span>Lofi</div>
+                            <div id="lofiTrackName" class="lofi-track">—</div>
+                        </div>
+                        <div class="lofi-controls">
+                            <button id="lofiPrev" class="chip-icon" type="button" title="Previous">⏮</button>
+                            <button id="lofiPlay" class="chip-icon primary" type="button" title="Play / Pause">▶</button>
+                            <button id="lofiNext" class="chip-icon" type="button" title="Next">⏭</button>
+                            <button id="lofiListBtn" class="chip-icon" type="button" title="Tracks">☰</button>
+                        </div>
+                    </div>
+                    <div class="lofi-progress">
+                        <span id="lofiElapsed">0:00</span>
+                        <input type="range" id="lofiSeek" class="lofi-seek" min="0" max="1000" value="0" title="Seek">
+                        <span id="lofiTotal">0:00</span>
+                    </div>
+                    <div class="lofi-vol-row">
+    <span class="vol-ico" aria-hidden="true">🔈</span>
+    <input type="range" id="lofiVolume" class="lofi-seek lofi-volume" min="0" max="100" value="60" title="Volume">
+    <span class="vol-ico" aria-hidden="true">🔊</span>
+</div>
+                    <div id="lofiList" class="lofi-list hidden"></div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Right Ticker -->
+            <div id="tickerContainer" class="ticker-widget glass-panel">
+                <div class="ticker-row">
+                    <span class="ticker-symbol">Loading...</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add Bookmark Modal Overlay -->
+    <div id="bookmarkModal" class="modal-overlay hidden">
+        <div class="modal-card glass-panel">
+            <h3 class="modal-title">Add Bookmark</h3>
+            <input type="text" id="bookmarkName" class="input-field" placeholder="Name">
+            <input type="text" id="bookmarkUrl" class="input-field" placeholder="URL (e.g. youtube.com)">
+            <div class="modal-actions">
+                <button id="cancelBookmark" class="btn btn-secondary">Cancel</button>
+                <button id="saveBookmark" class="btn btn-primary">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal Overlay -->
+    <div id="projectModal" class="modal-overlay hidden">
+        <div class="modal-card glass-panel">
+            <h3 class="modal-title">Add Project</h3>
+            <input type="text" id="projectName" class="input-field" placeholder="Project Name">
+            <input type="text" id="projectUrl" class="input-field" placeholder="GitHub URL (e.g. user/repo)">
+            <div class="modal-actions">
+                <button id="cancelProject" class="btn btn-secondary">Cancel</button>
+                <button id="saveProject" class="btn btn-primary">Add Project</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="lofi.js"></script>
+    <script src="newtab.js"></script>
+    <script src="pomodoro.js"></script>
+</body>
+</html>

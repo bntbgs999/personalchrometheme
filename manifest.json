@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Midnight Graphite — Bagas",
+  "version": "1.0.0",
+  "description": "Tema pribadi minimalis untuk fokus dan produktivitas",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["webNavigation", "identity", "storage", "history"],
+  "side_panel": {
+    "default_path": "newtab.html"
+  },
+  "host_permissions": ["*://*.google.com/*", "*://*.google.co.id/*"],
+  "chrome_url_overrides": {
+    "newtab": "redirect.html"
+  }
+}

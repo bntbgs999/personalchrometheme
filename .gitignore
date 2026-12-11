@@ -1,0 +1,18 @@
+# Browser-generated cache / theme files
+*.pak
+Cached_Theme.pak
+
+# Packed extension & keys
+*.crx
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Never commit browser profile data
+Default/
+Local Storage/
+Local Extension Settings/
